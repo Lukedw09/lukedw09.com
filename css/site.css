@@ -550,6 +550,41 @@ figcaption {
   color: var(--amber);
 }
 
+.board-shot {
+  width: min(100%, 22rem);
+  max-width: min(100%, calc(100vw - 4.6rem));
+  min-width: 0;
+  margin: 0.85rem 0 0.1rem;
+}
+
+.board-shot .shot {
+  width: 100%;
+  height: auto;
+  aspect-ratio: auto;
+}
+
+.board-shot .shot img {
+  position: static;
+  width: 100%;
+  height: auto;
+  max-width: 100%;
+  object-fit: contain;
+}
+
+.board-shot figcaption {
+  display: block;
+  width: auto;
+  max-width: 40rem;
+  margin-top: 0.45rem;
+  font-family: var(--sans);
+  font-size: 0.95rem;
+  font-weight: 400;
+  letter-spacing: 0;
+  line-height: 1.45;
+  text-transform: none;
+  color: var(--muted);
+}
+
 .project-shots:has(> .shot:only-child) {
   width: min(15rem, 65%);
 }
