@@ -4,12 +4,12 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Projects · Luke de Wet</title>
-  <meta name="description" content="I built a Mavic Mini flight logger, a DHT11 logging experiment, a laser power-beaming demo, the Moon Base Challenge, Astraeus, FlightLog, StarbaseLaunchApp, and SatPass.">
+  <meta name="description" content="I built a Mavic Mini flight logger, a DHT11 logging experiment, a laser power-beaming demo, the Moon Base Challenge, Astraeus, FlightLog, StarbaseLaunchApp, SatPass, and MoonWatch.">
   <link rel="canonical" href="https://lukedw09.com/projects/">
   <meta property="og:site_name" content="Luke de Wet">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Projects · Luke de Wet">
-  <meta property="og:description" content="I built a Mavic Mini flight logger, a DHT11 logging experiment, a laser power-beaming demo, the Moon Base Challenge, Astraeus, FlightLog, StarbaseLaunchApp, and SatPass.">
+  <meta property="og:description" content="I built a Mavic Mini flight logger, a DHT11 logging experiment, a laser power-beaming demo, the Moon Base Challenge, Astraeus, FlightLog, StarbaseLaunchApp, SatPass, and MoonWatch.">
   <meta property="og:url" content="https://lukedw09.com/projects/">
   <meta property="og:image" content="https://lukedw09.com/assets/hero-starbase.jpg">
   <meta property="og:image:alt" content="Luke standing at Starbase in front of the launch tower, with Ship held in the chopsticks.">
@@ -18,7 +18,7 @@
   <meta property="og:image:height" content="1400">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Projects · Luke de Wet">
-  <meta name="twitter:description" content="I built a Mavic Mini flight logger, a DHT11 logging experiment, a laser power-beaming demo, the Moon Base Challenge, Astraeus, FlightLog, StarbaseLaunchApp, and SatPass.">
+  <meta name="twitter:description" content="I built a Mavic Mini flight logger, a DHT11 logging experiment, a laser power-beaming demo, the Moon Base Challenge, Astraeus, FlightLog, StarbaseLaunchApp, SatPass, and MoonWatch.">
   <meta name="twitter:image" content="https://lukedw09.com/assets/hero-starbase.jpg">
   <meta name="twitter:image:alt" content="Luke standing at Starbase in front of the launch tower, with Ship held in the chopsticks.">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -38,7 +38,7 @@
   </header>
   <main id="content">
     <div class="wrap">
-      <p class="kicker">08 records</p>
+      <p class="kicker">09 records</p>
       <h1 class="page-title">Projects</h1>
       <div class="stack section">
         <article class="project" id="mavic">
@@ -217,6 +217,51 @@
           <p class="link-row">
             <a href="https://satpass.lukedw09.com/">satpass.lukedw09.com</a>
             <a href="https://github.com/Lukedw09/satpass">github.com/Lukedw09/satpass</a>
+          </p>
+        </article>
+
+        <article class="project" id="moonwatch">
+          <p class="kicker">09 <span class="status status-live">Live</span></p>
+          <h2>MoonWatch</h2>
+          <p class="aka">The Moon from your location</p>
+          <div class="project-shots">
+            <button type="button" class="shot" aria-haspopup="dialog">
+              <img src="/assets/projects/moonwatch-1.webp" width="1600" height="900" alt="MoonWatch on a wide screen: a textured 3D Moon with crater, maria, and landing-site labels, an orbit diagram, and phase readouts. The clock is paused 12 days ahead and the location is Los Angeles." loading="lazy" decoding="async">
+              <span class="shot-zoom">Enlarge</span>
+            </button>
+          </div>
+          <p>I built MoonWatch, a web app that shows the Moon right now from your location, on a phone or a PC. It was inspired by NASA Goddard SVS's 2027 Moon Phases visualization.</p>
+          <p>The Moon is a 3D model from NASA's CGI Moon Kit (LRO LROC color and LOLA relief), with the live terminator. The ephemeris runs in the browser. I checked it against NASA SVS's hourly 2027 table, all 8,760 hours: illumination within 0.01 percentage points, distance within 53 km, and apparent diameter within 0.32 arcsec.</p>
+          <ul class="calcs">
+            <li>Phase, % lit, and age</li>
+            <li>Distance and apparent size</li>
+            <li>Moonrise and moonset</li>
+            <li>Altitude and azimuth</li>
+            <li>Libration and an orbit diagram</li>
+            <li>Craters, maria, and landing sites</li>
+            <li>Time slider</li>
+            <li>Tap a number to explain it</li>
+          </ul>
+          <p>Imagery and data are from NASA SVS. In these pictures the clock is paused 12 days ahead, and the location is the Los Angeles default.</p>
+          <div class="shot-pair">
+            <figure class="shot-figure">
+              <button type="button" class="shot" aria-haspopup="dialog">
+                <img src="/assets/projects/moonwatch-2.webp" width="1600" height="900" alt="Close-up of the Moon in MoonWatch, with labeled maria, craters, and landing sites beside the phase and distance readouts. The clock is paused 12 days ahead and the location is Los Angeles." loading="lazy" decoding="async">
+                <span class="shot-zoom">Enlarge</span>
+              </button>
+              <figcaption>Close-up</figcaption>
+            </figure>
+            <figure class="shot-figure">
+              <button type="button" class="shot" aria-haspopup="dialog">
+                <img src="/assets/projects/moonwatch-3.webp" width="1170" height="2430" alt="MoonWatch on a phone, showing the Moon, an orbit scale, and data for a waxing gibbous phase. The clock is paused 12 days ahead and the location is Los Angeles." loading="lazy" decoding="async">
+                <span class="shot-zoom">Enlarge</span>
+              </button>
+              <figcaption>Phone</figcaption>
+            </figure>
+          </div>
+          <p class="link-row">
+            <a href="https://moonwatch.lukedw09.com">moonwatch.lukedw09.com</a>
+            <a href="https://github.com/Lukedw09/Moon">github.com/Lukedw09/Moon</a>
           </p>
         </article>
       </div>
