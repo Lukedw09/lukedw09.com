@@ -587,69 +587,39 @@ figcaption {
   color: var(--muted);
 }
 
-.shot-pair {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: flex-start;
-  gap: 0.55rem 0.7rem;
-  margin-top: 0.9rem;
+/* Desktop 16:9 and phone portrait share one row and the same height.
+   Column tracks follow the two aspect ratios (16/9 and 1170/2430). */
+.project-shots.shot-row {
+  display: grid;
+  grid-template-columns: 3.692fr 1fr;
+  align-items: stretch;
+  gap: 0.45rem;
+  width: min(100%, 40rem);
   max-width: 100%;
-  min-width: 0;
 }
 
-.shot-pair .shot-figure {
-  width: auto;
-  max-width: 100%;
+.shot-row .shot {
+  width: 100%;
   min-width: 0;
-}
-
-.shot-pair .shot {
-  display: block;
-  width: max-content;
-  max-width: 100%;
   height: auto;
   aspect-ratio: auto;
 }
 
-.shot-pair .shot img {
-  position: static;
-  display: block;
-  width: auto;
-  height: auto;
-  max-width: 100%;
-  max-height: 12rem;
-  object-fit: contain;
+.shot-row .shot-wide {
+  aspect-ratio: 16 / 9;
 }
 
-.shot-pair figcaption {
-  width: auto;
-  max-width: 100%;
+.shot-row .shot-phone {
+  aspect-ratio: 1170 / 2430;
 }
 
-@media (max-width: 759px) {
-  .shot-pair {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr);
-  }
-
-  .shot-pair .shot-figure:first-child .shot,
-  .shot-pair .shot-figure:first-child .shot img {
-    width: 100%;
-    max-width: 100%;
-    height: auto;
-    max-height: none;
-  }
-
-  .shot-pair .shot-figure:last-child {
-    justify-self: start;
-  }
-
-  .shot-pair .shot-figure:last-child .shot,
-  .shot-pair .shot-figure:last-child .shot img {
-    width: auto;
-    max-width: 9rem;
-    max-height: 16rem;
-  }
+.shot-row .shot img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  object-fit: cover;
 }
 
 .project-shots:has(> .shot:only-child) {
@@ -1004,6 +974,17 @@ meter::-moz-meter-bar {
   .project:has(> .project-shots > .shot:only-child) > .project-shots {
     width: 16rem;
     max-width: none;
+  }
+
+  .project:has(> .shot-row) {
+    display: block;
+  }
+
+  .project:has(> .shot-row) > .shot-row {
+    grid-column: auto;
+    grid-row: auto;
+    width: min(100%, 40rem);
+    margin-top: 0.35rem;
   }
 }
 
