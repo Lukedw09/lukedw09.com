@@ -477,15 +477,7 @@ figcaption {
   color: var(--amber);
 }
 
-/* Long-form embeds are 16:9. Shorts are 9:16 and stay near 320px wide. */
-.project-videos {
-  display: grid;
-  justify-items: start;
-  gap: 0.75rem;
-  margin-top: 1rem;
-  min-width: 0;
-}
-
+/* Photos and embeds share one grid. 16:9 cells match; Shorts stay 9:16. */
 .video-frame {
   position: relative;
   width: 100%;
@@ -506,13 +498,7 @@ figcaption {
 }
 
 .video-short {
-  width: min(100%, 20rem);
-  max-width: 20rem;
   aspect-ratio: 9 / 16;
-}
-
-.project-videos:not(:has(> .video-frame + .video-frame)) {
-  max-width: 40rem;
 }
 
 .project-shots {
@@ -675,6 +661,66 @@ figcaption {
   width: 100%;
   height: auto;
   object-fit: contain;
+}
+
+/* One media group per card: equal columns, one gutter, shared corners. */
+.project-media {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.65rem;
+  margin-top: 0.85rem;
+  align-items: start;
+  min-width: 0;
+}
+
+.project-media > .project-shots,
+.project-media > .project-videos {
+  display: contents;
+}
+
+.project-media .shot-figure,
+.project-media .video-frame,
+.project-media .shot {
+  width: 100%;
+  max-width: none;
+  min-width: 0;
+  margin: 0;
+}
+
+.project-media .shot:not(.shot-phone),
+.project-media .project-shots:has(> .shot:only-child) .shot:not(.shot-phone),
+.project-media .video-frame:not(.video-short) {
+  aspect-ratio: 16 / 9;
+  height: auto;
+}
+
+.project-media .shot-phone,
+.project-media .video-short {
+  aspect-ratio: 9 / 16;
+  width: min(100%, 11.5rem);
+  max-width: 11.5rem;
+  justify-self: start;
+  height: auto;
+}
+
+.project-media .shot img,
+.project-media .board-shot .shot img,
+.project-media .project-shots:has(> .shot:only-child) .shot img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  object-fit: contain;
+}
+
+.project-media .shot-phone img {
+  object-fit: cover;
+}
+
+.project-media .shot-figure figcaption {
+  width: auto;
+  max-width: none;
 }
 
 .shot-dialog {
@@ -1025,23 +1071,31 @@ meter::-moz-meter-bar {
     margin-top: 0.35rem;
   }
 
-  .project:has(.project-shots) > .project-videos {
-    grid-column: 1 / -1;
+  .project:has(.project-media) {
+    display: block;
   }
 
-  .project-videos:has(> .video-frame + .video-frame):not(:has(> .video-short)) {
+  .project-media {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    align-items: start;
+    max-width: min(75%, 47.5rem);
+    margin-right: auto;
   }
 
-  .project-videos:has(> .video-short) {
-    grid-template-columns: 20rem minmax(0, 1fr);
-    align-items: start;
+  /* 16:9 column beside a 9:16 column of the same height (256:81). */
+  .project-media:has(.shot-phone),
+  .project-media:has(.video-short) {
+    grid-template-columns: 256fr 81fr;
   }
 
-  .project-videos:has(> .video-short) > .video-short {
+  .project-media:has(.shot-figure + .shot-figure):has(.video-short) {
+    grid-template-columns: 256fr 256fr 81fr;
+  }
+
+  .project-media .shot-phone,
+  .project-media .video-short {
     width: 100%;
     max-width: none;
+    justify-self: stretch;
   }
 }
 
