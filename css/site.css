@@ -477,6 +477,44 @@ figcaption {
   color: var(--amber);
 }
 
+/* Long-form embeds are 16:9. Shorts are 9:16 and stay near 320px wide. */
+.project-videos {
+  display: grid;
+  justify-items: start;
+  gap: 0.75rem;
+  margin-top: 1rem;
+  min-width: 0;
+}
+
+.video-frame {
+  position: relative;
+  width: 100%;
+  min-width: 0;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border: 1px solid var(--line-strong);
+  border-radius: 4px;
+  background: #0c1219;
+}
+
+.video-frame iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.video-short {
+  width: min(100%, 20rem);
+  max-width: 20rem;
+  aspect-ratio: 9 / 16;
+}
+
+.project-videos:not(:has(> .video-frame + .video-frame)) {
+  max-width: 40rem;
+}
+
 .project-shots {
   display: flex;
   flex-flow: row wrap;
@@ -985,6 +1023,25 @@ meter::-moz-meter-bar {
     grid-row: auto;
     width: min(100%, 40rem);
     margin-top: 0.35rem;
+  }
+
+  .project:has(.project-shots) > .project-videos {
+    grid-column: 1 / -1;
+  }
+
+  .project-videos:has(> .video-frame + .video-frame):not(:has(> .video-short)) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+  }
+
+  .project-videos:has(> .video-short) {
+    grid-template-columns: 20rem minmax(0, 1fr);
+    align-items: start;
+  }
+
+  .project-videos:has(> .video-short) > .video-short {
+    width: 100%;
+    max-width: none;
   }
 }
 
