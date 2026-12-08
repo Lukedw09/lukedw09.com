@@ -1077,6 +1077,8 @@ meter::-moz-meter-bar {
 
   .project-media {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+    max-width: min(75%, 47.5rem);
+    margin-right: auto;
   }
 
   /* 16:9 column beside a 9:16 column of the same height (256:81). */
