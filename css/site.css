@@ -1119,3 +1119,214 @@ meter::-moz-meter-bar {
     scroll-behavior: auto;
   }
 }
+
+/* Homepage margin cutouts and Saturn system. Hidden until the desktop
+   layout has room so they never collide with titles, blurbs, or Site links. */
+.page-home .hero-copy {
+  position: relative;
+}
+
+.page-home .project-index,
+.page-home .project-index li {
+  overflow: visible;
+}
+
+.page-home .project-index li {
+  position: relative;
+}
+
+.page-home .cutout,
+.page-home .saturn-system {
+  display: none;
+}
+
+.page-home .cutout {
+  position: absolute;
+  z-index: 2;
+  height: auto;
+  max-width: none;
+  pointer-events: none;
+  user-select: none;
+}
+
+.page-home .saturn-system {
+  position: absolute;
+  z-index: 2;
+  pointer-events: none;
+  overflow: visible;
+}
+
+.page-home .orbit-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.page-home .orbit-back {
+  z-index: 1;
+}
+
+.page-home .saturn-body {
+  position: absolute;
+  z-index: 3;
+  max-width: none;
+  height: auto;
+  filter: drop-shadow(0 0 10px rgba(232, 214, 164, 0.22));
+}
+
+.page-home .orbit-front {
+  z-index: 4;
+}
+
+.page-home .orbit-track {
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  pointer-events: none;
+}
+
+.page-home .orbit-sat-back,
+.page-home .orbit-sat-front {
+  stroke: rgba(214, 226, 236, 0.82);
+  stroke-width: 1.35;
+  stroke-dasharray: 3.5 4.5;
+}
+
+.page-home .orbit-moon-back,
+.page-home .orbit-moon-front {
+  stroke: rgba(214, 200, 160, 0.55);
+  stroke-width: 0.9;
+  stroke-dasharray: 1.5 3.5;
+}
+
+.page-home .saturn-moon,
+.page-home .sat-craft {
+  position: absolute;
+  left: 0;
+  top: 0;
+  z-index: 5;
+  pointer-events: none;
+}
+
+.page-home .saturn-moon.is-behind,
+.page-home .sat-craft.is-behind {
+  z-index: 2;
+}
+
+.page-home .saturn-moon.is-front,
+.page-home .sat-craft.is-front {
+  z-index: 5;
+}
+
+.page-home .saturn-moon {
+  border-radius: 50%;
+  background: radial-gradient(circle at 32% 30%, #f4efe2 0%, #cfc3a4 46%, #8d8168 100%);
+  box-shadow: 0 0 4px rgba(244, 236, 214, 0.35);
+}
+
+.page-home .moon-enceladus {
+  background: radial-gradient(circle at 32% 30%, #f7fbff 0%, #d5e4ef 50%, #8aa0b0 100%);
+}
+
+.page-home .moon-titan {
+  background: radial-gradient(circle at 32% 30%, #f0d7a0 0%, #d4a45a 48%, #8a6230 100%);
+}
+
+.page-home .sat-craft {
+  width: 42px;
+  height: 20px;
+}
+
+.page-home .sat-svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  filter: drop-shadow(0 0 2px rgba(228, 192, 122, 0.35));
+}
+
+.page-home .sat-craft.is-front .sat-svg {
+  animation: sat-shimmer 3.6s ease-in-out infinite;
+}
+
+@keyframes sat-shimmer {
+  0%,
+  100% { filter: drop-shadow(0 0 2px rgba(228, 192, 122, 0.28)); }
+  50% { filter: drop-shadow(0 0 4px rgba(255, 236, 190, 0.7)); }
+}
+
+@media (min-width: 1100px) {
+  .page-home {
+    overflow-x: clip;
+  }
+
+  .page-home h1 {
+    white-space: nowrap;
+  }
+
+  .page-home .cutout,
+  .page-home .saturn-system {
+    display: block;
+  }
+
+  .page-home .cutout-mavic {
+    width: 5.2rem;
+    left: -5.45rem;
+    top: -1.9rem;
+  }
+
+  .page-home .cutout-sol1 {
+    width: 3.15rem;
+    right: -2.55rem;
+    top: 54%;
+    transform: translateY(-46%) rotate(11deg);
+    filter: brightness(1.22) drop-shadow(0 0 1px rgba(226, 236, 246, 0.85)) drop-shadow(0 0 8px rgba(176, 206, 232, 0.42));
+  }
+
+  .page-home .cutout-astraeus {
+    width: 4.7rem;
+    left: -5.35rem;
+    top: 50%;
+    transform: translateY(-50%);
+  }
+
+  .page-home .cutout-moon {
+    width: 4.15rem;
+    right: -4.85rem;
+    top: 50%;
+    transform: translateY(-50%);
+    filter: drop-shadow(0 0 8px rgba(220, 220, 210, 0.2));
+  }
+}
+
+@media (min-width: 1100px) and (max-width: 1439px) {
+  .page-home .cutout-mavic {
+    width: 3.3rem;
+    left: -3.15rem;
+    top: -1.05rem;
+  }
+
+  .page-home .cutout-sol1 {
+    width: 2.45rem;
+    right: -1.35rem;
+  }
+
+  .page-home .cutout-astraeus {
+    width: 3rem;
+    left: -3.15rem;
+  }
+
+  .page-home .cutout-moon {
+    width: 2.7rem;
+    right: -3.2rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .page-home .sat-craft.is-front .sat-svg {
+    animation: none;
+  }
+}
