@@ -1193,10 +1193,26 @@ meter::-moz-meter-bar {
 
 .page-home .constellation path {
   fill: none;
-  stroke: rgba(214, 226, 236, 0.08);
+  stroke: rgba(214, 226, 236, 0.1);
   stroke-width: 0.7;
   stroke-linecap: round;
   stroke-linejoin: round;
+}
+
+.page-home .constellation .constellation-faint {
+  stroke: rgba(214, 226, 236, 0.07);
+  stroke-width: 0.55;
+}
+
+.page-home .orion-nebula {
+  fill: rgba(168, 206, 232, 0.16);
+  stroke: none;
+}
+
+.page-home .star-chi,
+.page-home .star-bow,
+.page-home .star-sword {
+  fill: rgba(214, 226, 236, 0.62);
 }
 
 .page-home .constellation circle {
@@ -1222,10 +1238,10 @@ meter::-moz-meter-bar {
 }
 
 .page-home .constellation-cassiopeia {
-  top: 5.1rem;
-  left: 0.85rem;
-  width: 8.4rem;
-  height: 3.2rem;
+  top: 4.7rem;
+  left: 0.7rem;
+  width: 8.2rem;
+  height: 4.55rem;
 }
 
 .page-home .portrait {
@@ -1233,17 +1249,17 @@ meter::-moz-meter-bar {
 }
 
 .page-home .constellation-orion {
-  top: calc(100% + 1.4rem);
-  right: 0.2rem;
-  width: 7.4rem;
-  height: 9.6rem;
+  top: calc(100% + 0.8rem);
+  right: 0.15rem;
+  width: 8.8rem;
+  height: 12rem;
 }
 
 .page-home .constellation-dipper {
-  top: 24.4rem;
-  left: 0.55rem;
-  width: 7.6rem;
-  height: 2.85rem;
+  top: 23.8rem;
+  left: 0.3rem;
+  width: 7.7rem;
+  height: 4.25rem;
 }
 
 @keyframes star-twinkle {
@@ -1438,22 +1454,22 @@ body.page-home {
   }
 
   .page-home .constellation-cassiopeia {
-    width: 6.6rem;
-    height: 2.5rem;
-    top: 4.2rem;
+    width: 7.2rem;
+    height: 4rem;
+    top: 4.1rem;
   }
 
   .page-home .constellation-orion {
-    width: 6.2rem;
-    height: 8.1rem;
-    top: calc(100% + 1.1rem);
+    width: 7.6rem;
+    height: 10.4rem;
+    top: calc(100% + 0.7rem);
     right: 0;
   }
 
   .page-home .constellation-dipper {
-    top: 23.6rem;
-    width: 7.2rem;
-    height: 2.7rem;
+    top: 22.8rem;
+    width: 8.8rem;
+    height: 4.85rem;
   }
 
   .page-home .cutout-mavic {
