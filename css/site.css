@@ -1518,3 +1518,101 @@ body.page-home {
     animation: none;
   }
 }
+
+/* Night-sky backdrop for every page except the homepage. */
+body:not(.page-home) {
+  position: relative;
+}
+
+body:not(.page-home) > .starfield {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+body:not(.page-home) .starfield-sky,
+body:not(.page-home) .starfield-figures {
+  display: block;
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+}
+
+body:not(.page-home) .star-twinkle {
+  animation: star-twinkle 6.4s ease-in-out infinite;
+}
+
+body:not(.page-home) .starfield-figures .constellation-figure path {
+  fill: none;
+  stroke: rgba(214, 226, 236, 0.16);
+  stroke-width: 0.75;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+body:not(.page-home) .starfield-figures .constellation-figure circle {
+  fill: rgba(232, 238, 244, 0.84);
+}
+
+html:has(body:not(.page-home)),
+body:not(.page-home) {
+  overflow-x: hidden;
+}
+
+@media (max-width: 1199px) {
+  body:not(.page-home) .starfield-figures {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body:not(.page-home) .star-twinkle {
+    animation: none;
+  }
+}
+
+@media print {
+  body:not(.page-home) .starfield,
+  body:not(.page-home)::before {
+    display: none !important;
+  }
+
+  body:not(.page-home) {
+    background: #fff;
+    color: #111;
+  }
+
+  body:not(.page-home) .site-header,
+  body:not(.page-home) .site-footer,
+  body:not(.page-home) .project,
+  body:not(.page-home) .stat,
+  body:not(.page-home) .button {
+    background: transparent;
+    color: #111;
+    border-color: #ccc;
+  }
+
+  body:not(.page-home) a,
+  body:not(.page-home) .kicker,
+  body:not(.page-home) .resume-block h2,
+  body:not(.page-home) .progress,
+  body:not(.page-home) .stat b {
+    color: #111;
+  }
+
+  body:not(.page-home) .lede,
+  body:not(.page-home) .muted,
+  body:not(.page-home) .book-meta,
+  body:not(.page-home) .contact-line,
+  body:not(.page-home) .site-footer,
+  body:not(.page-home) .site-nav a {
+    color: #333;
+  }
+}
