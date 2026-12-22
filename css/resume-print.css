@@ -1,0 +1,119 @@
+/* Print and Save as PDF for /resume/ only. Screen styles stay in site.css. */
+@page {
+  size: letter;
+  margin: 0;
+}
+
+:root {
+  color-scheme: light;
+}
+
+html,
+body.page-resume {
+  background: #ffffff !important;
+  color: #1a1f26 !important;
+  color-scheme: light;
+  min-height: 0;
+  overflow: visible;
+  font-size: 10pt;
+  line-height: 1.36;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+
+body.page-resume {
+  padding: 0.5in 0.55in 0.48in;
+}
+
+body.page-resume::before,
+body.page-resume > .starfield,
+body.page-resume .skip,
+body.page-resume .site-header,
+body.page-resume .site-footer,
+body.page-resume .kicker,
+body.page-resume .resume-head .button,
+body.page-resume .resume-head > p {
+  display: none !important;
+}
+
+body.page-resume main {
+  padding: 0;
+}
+
+body.page-resume .wrap {
+  width: 100%;
+  max-width: none;
+  margin: 0;
+}
+
+body.page-resume .resume-head {
+  display: block;
+  gap: 0;
+  margin: 0 0 0.08rem;
+  break-after: avoid;
+  page-break-after: avoid;
+}
+
+body.page-resume .page-title {
+  margin: 0 0 0.08rem;
+  font-size: 20pt;
+  letter-spacing: -0.02em;
+  line-height: 1.08;
+  color: #11161c;
+}
+
+body.page-resume .contact-line {
+  margin: 0.08rem 0 0;
+  color: #3d4a5c;
+  font-size: 7.7pt;
+  letter-spacing: 0;
+  white-space: nowrap;
+}
+
+body.page-resume .contact-line a,
+body.page-resume .resume-block a {
+  color: #1a1f26;
+  text-decoration: underline;
+  text-underline-offset: 0.12em;
+}
+
+body.page-resume .resume-block {
+  margin-top: 0.62rem;
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+body.page-resume .resume-block h2 {
+  margin: 0 0 0.2rem;
+  padding-bottom: 0.12rem;
+  border-bottom: 1px solid #c5ced8;
+  color: #3d4c5e;
+  font-family: var(--mono);
+  font-size: 8.1pt;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+body.page-resume .resume-block p {
+  margin: 0.2rem 0 0;
+  color: #1a1f26;
+}
+
+body.page-resume .resume-block ul {
+  margin: 0.12rem 0 0;
+  padding-left: 1.05rem;
+}
+
+body.page-resume .resume-block li + li {
+  margin-top: 0.1rem;
+}
+
+body.page-resume .resume-block li::marker {
+  color: #5b6b7c;
+}
+
+body.page-resume .resume-block strong {
+  font-weight: 600;
+  color: #11161c;
+}
