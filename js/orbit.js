@@ -31,6 +31,38 @@
     return desktop.matches;
   }
 
+  function solveKepler(meanAnomaly, eccentricity) {
+    var E = meanAnomaly;
+    for (var i = 0; i < 8; i++) {
+      var delta = E - eccentricity * Math.sin(E) - meanAnomaly;
+      E -= delta / (1 - eccentricity * Math.cos(E));
+    }
+    return E;
+  }
+
+  function keplerPoint(orbit, meanAnomaly) {
+    var E = solveKepler(meanAnomaly, orbit.e);
+    var x = orbit.a * (orbit.e - Math.cos(E));
+    var y = orbit.b * Math.sin(E);
+    var c = Math.cos(orbit.rot);
+    var s = Math.sin(orbit.rot);
+    var dx = -orbit.a * Math.sin(E);
+    var dy = orbit.b * Math.cos(E);
+    return {
+      x: orbit.fx + x * c - y * s,
+      y: orbit.fy + x * s + y * c,
+      depth: Math.sin(E),
+      tx: dx * c - dy * s,
+      ty: dx * s + dy * c,
+      E: E
+    };
+  }
+
+  function keplerHeading(orbit, meanAnomaly) {
+    var p = keplerPoint(orbit, meanAnomaly);
+    return Math.atan2(p.ty, p.tx);
+  }
+
   function ellipsePoint(orbit, t) {
     var x = orbit.rx * Math.cos(t);
     var y = orbit.ry * Math.sin(t);
@@ -124,11 +156,23 @@
     var moonCxScreen = saturnScreenLeft + saturnW * 0.5;
     var moonCyScreen = saturnScreenTop + saturnH * 0.52;
 
-    var orbitLeft = Math.max(8, saturnScreenLeft - 38);
+    var title = planetRow.querySelector(".name");
+    var titleRange = document.createRange();
+    titleRange.selectNodeContents(title);
+    var titleLeft = titleRange.getBoundingClientRect().left;
+    saturnW = Math.min(saturnW, Math.max(88, titleLeft - 28));
+    saturnH = saturnW * (310 / 720);
+    var focusX = Math.min(titleLeft - saturnW * 0.5 - 10, Math.max(saturnW * 0.5 + 16, listBox.left - saturnW * 0.35));
     var orbitRight = Math.min(window.innerWidth - 16, listBox.right + Math.max(88, Math.min(250, window.innerWidth - listBox.right - 18)));
-    var orbitTop = satBox.top + 2;
-    var orbitBottom = planetBox.bottom + 36;
-    if (orbitRight - orbitLeft < saturnW + 180 || orbitBottom - orbitTop < 120) {
+    var clearance = saturnW * 0.28 + 28;
+    var semiMajor = ((orbitRight - focusX) + clearance) / 2;
+    var eccentricity = 1 - clearance / semiMajor;
+    var semiMinor = semiMajor * Math.sqrt(Math.max(0.05, 1 - eccentricity * eccentricity));
+    var orbitCy = (satBox.top + planetBox.bottom) / 2;
+    var orbitTop = orbitCy - semiMinor;
+    var orbitBottom = orbitCy + semiMinor;
+    var orbitLeft = focusX - clearance;
+    if (eccentricity <= 0.2 || eccentricity >= 0.92 || orbitRight - orbitLeft < saturnW + 180) {
       layout = null;
       system.style.display = "none";
       moonField.style.display = "none";
@@ -163,12 +207,27 @@
     saturn.style.left = (saturnScreenLeft - leftScreen) + "px";
     saturn.style.top = (saturnScreenTop - topScreen) + "px";
 
+    var orbitCx = focusX + semiMajor * eccentricity;
+    saturnScreenLeft = focusX - saturnW * 0.5;
+    saturnScreenTop = orbitCy - saturnH * 0.52;
+    saturn.style.left = (saturnScreenLeft - leftScreen) + "px";
+    saturn.style.top = (saturnScreenTop - topScreen) + "px";
+    moonCxScreen = focusX;
+    moonCyScreen = orbitCy;
+    moonRx = Math.min(window.innerWidth - moonCxScreen - 28, Math.max(listBox.right - moonCxScreen + 120, 300));
+    moonRy = Math.max(240, moonCyScreen - (mavicBox.top + 10));
+
     var satOrbit = {
-      cx: (orbitLeft + orbitRight) / 2 - leftScreen,
-      cy: (orbitTop + orbitBottom) / 2 - topScreen,
-      rx: (orbitRight - orbitLeft) / 2,
-      ry: (orbitBottom - orbitTop) / 2,
-      rot: -4 * Math.PI / 180
+      cx: orbitCx - leftScreen,
+      cy: orbitCy - topScreen,
+      rx: semiMajor,
+      ry: semiMinor,
+      rot: 0,
+      a: semiMajor,
+      b: semiMinor,
+      e: eccentricity,
+      fx: focusX - leftScreen,
+      fy: orbitCy - topScreen
     };
 
     layout = {
@@ -231,10 +290,13 @@
 
   function render(time) {
     if (!layout) return;
-    var satT = reduceMotion.matches ? 0.35 : 0.35 + (time / 1000) * (Math.PI * 2 / 26);
-    var satPoint = placeBody(craft, layout.satOrbit, satT, 1);
-    var angle = heading(layout.satOrbit, satT) * 180 / Math.PI;
-    craft.style.transform += " rotate(" + angle.toFixed(2) + "deg)";
+    var satM = reduceMotion.matches ? 2.4 : (time / 1000) * (Math.PI * 2 / 28);
+    var satPoint = keplerPoint(layout.satOrbit, satM);
+    var satFront = satPoint.depth >= 0;
+    var satScale = 0.86 + 0.14 * ((satPoint.depth + 1) / 2);
+    craft.style.transform = "translate(" + satPoint.x.toFixed(2) + "px," + satPoint.y.toFixed(2) + "px) translate(-50%,-50%) scale(" + satScale.toFixed(3) + ") rotate(" + (keplerHeading(layout.satOrbit, satM) * 180 / Math.PI).toFixed(2) + "deg)";
+    craft.classList.toggle("is-behind", !satFront);
+    craft.classList.toggle("is-front", satFront);
     var behindSaturn = satPoint.depth < 0 && nearSaturn(satPoint);
     craft.classList.toggle("is-behind", behindSaturn);
     craft.classList.toggle("is-front", !behindSaturn);
@@ -248,7 +310,7 @@
       placeBody(el, moonOrbit(moon), t, 1);
       var dim = overlapsText(el);
       el.classList.toggle("is-dim", dim);
-      el.style.opacity = dim ? "0.28" : "0.88";
+      el.style.opacity = dim ? "0.64" : "0.98";
     });
   }
 

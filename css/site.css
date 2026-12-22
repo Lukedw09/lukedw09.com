@@ -1139,7 +1139,6 @@ meter::-moz-meter-bar {
 .page-home .project-index li {
   position: relative;
   z-index: 2;
-  background: var(--bg);
 }
 
 .page-home .cutout,
@@ -1161,7 +1160,7 @@ meter::-moz-meter-bar {
   position: absolute;
   z-index: 0;
   pointer-events: none;
-  overflow: hidden;
+  overflow: visible;
 }
 
 .page-home .saturn-system {
@@ -1236,7 +1235,7 @@ meter::-moz-meter-bar {
 }
 
 .page-home .saturn-moon.is-dim {
-  filter: saturate(0.7) brightness(0.85);
+  filter: none;
 }
 
 .page-home .sat-craft {
