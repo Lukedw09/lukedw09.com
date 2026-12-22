@@ -1142,9 +1142,109 @@ meter::-moz-meter-bar {
 }
 
 .page-home .cutout,
-.page-home .saturn-system,
-.page-home .moon-field {
+.page-home .saturn-system {
   display: none;
+}
+
+.page-home main,
+.page-home .site-footer {
+  position: relative;
+  z-index: 1;
+}
+
+.page-home .starfield {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.page-home .starfield-sky {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.page-home .star-dust circle {
+  fill: rgba(226, 234, 242, 0.38);
+}
+
+.page-home .star-twinkle {
+  animation: star-twinkle 5.6s ease-in-out infinite;
+}
+
+.page-home {
+  position: relative;
+}
+
+.page-home .constellation {
+  display: none;
+  position: absolute;
+  z-index: 0;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.page-home .constellation path {
+  fill: none;
+  stroke: rgba(214, 226, 236, 0.12);
+  stroke-width: 0.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.page-home .constellation circle {
+  fill: rgba(232, 238, 244, 0.88);
+}
+
+.page-home .star-betelgeuse {
+  fill: #e0a15a;
+}
+
+.page-home .star-rigel,
+.page-home .star-bellatrix {
+  fill: #c5ddf5;
+}
+
+.page-home .star-meissa {
+  fill: rgba(214, 226, 236, 0.7);
+}
+
+.page-home .star-dubhe,
+.page-home .star-alkaid {
+  fill: #f0e6d2;
+}
+
+.page-home .constellation-cassiopeia {
+  top: 5.1rem;
+  left: 0.85rem;
+  width: 8.4rem;
+  height: 3.2rem;
+}
+
+.page-home .portrait {
+  position: relative;
+}
+
+.page-home .constellation-orion {
+  top: calc(100% + 1.4rem);
+  right: 0.2rem;
+  width: 7.4rem;
+  height: 9.6rem;
+}
+
+.page-home .constellation-dipper {
+  top: 24.4rem;
+  left: 0.55rem;
+  width: 7.6rem;
+  height: 2.85rem;
+}
+
+@keyframes star-twinkle {
+  0%,
+  100% { opacity: 0.35; }
+  50% { opacity: 0.9; }
 }
 
 .page-home .cutout {
@@ -1154,13 +1254,6 @@ meter::-moz-meter-bar {
   max-width: none;
   pointer-events: none;
   user-select: none;
-}
-
-.page-home .moon-field {
-  position: absolute;
-  z-index: 0;
-  pointer-events: none;
-  overflow: visible;
 }
 
 .page-home .saturn-system {
@@ -1177,10 +1270,6 @@ meter::-moz-meter-bar {
   height: 100%;
   overflow: visible;
   pointer-events: none;
-}
-
-.page-home .moon-orbits {
-  z-index: 0;
 }
 
 .page-home .orbit-back {
@@ -1213,12 +1302,6 @@ meter::-moz-meter-bar {
   stroke-dasharray: 3.5 4.5;
 }
 
-.page-home .orbit-moon {
-  stroke: rgba(214, 200, 160, 0.46);
-  stroke-width: 1.15;
-  stroke-dasharray: 4 6;
-}
-
 .page-home .saturn-moon,
 .page-home .sat-craft {
   position: absolute;
@@ -1228,14 +1311,18 @@ meter::-moz-meter-bar {
 }
 
 .page-home .saturn-moon {
-  z-index: 1;
+  z-index: 5;
   border-radius: 50%;
   background: radial-gradient(circle at 32% 28%, #f7f1e4 0%, #d5c7a6 42%, #8d8168 100%);
-  box-shadow: inset -3px -2px 6px rgba(40, 32, 18, 0.35), 0 0 8px rgba(244, 236, 214, 0.22);
+  box-shadow: 0 0 3px rgba(236, 226, 200, 0.4), inset -1px -1px 2px rgba(40, 32, 18, 0.35);
 }
 
-.page-home .saturn-moon.is-dim {
-  filter: none;
+.page-home .saturn-moon.is-behind {
+  z-index: 3;
+}
+
+.page-home .saturn-moon.is-front {
+  z-index: 5;
 }
 
 .page-home .sat-craft {
@@ -1246,8 +1333,8 @@ meter::-moz-meter-bar {
   z-index: 3;
 }
 
-.page-home .moon-dione {
-  background: radial-gradient(circle at 32% 28%, #f4f7fb 0%, #c9d5e2 46%, #7f8ea0 100%);
+.page-home .moon-enceladus {
+  background: radial-gradient(circle at 32% 28%, #f7fbff 0%, #d5e4ef 50%, #8aa0b0 100%);
 }
 
 .page-home .moon-rhea {
@@ -1281,19 +1368,30 @@ meter::-moz-meter-bar {
   50% { filter: drop-shadow(0 0 4px rgba(255, 236, 190, 0.7)); }
 }
 
-@media (min-width: 1100px) {
-  html:has(body.page-home),
-  body.page-home {
-    overflow-x: hidden;
-  }
+html:has(body.page-home),
+body.page-home {
+  overflow-x: hidden;
+}
 
+@media (max-width: 1099px) {
+  .page-home .constellation {
+    display: none;
+  }
+}
+
+@media (min-width: 1100px) {
+  .page-home .constellation {
+    display: block;
+  }
+}
+
+@media (min-width: 1100px) {
   .page-home h1 {
     white-space: nowrap;
   }
 
   .page-home .cutout,
-  .page-home .saturn-system,
-  .page-home .moon-field {
+  .page-home .saturn-system {
     display: block;
   }
 
@@ -1328,6 +1426,31 @@ meter::-moz-meter-bar {
 }
 
 @media (min-width: 1100px) and (max-width: 1439px) {
+  .page-home .wrap {
+    width: min(1020px, calc(100% - 10.5rem - var(--pad)));
+    margin-left: 10.5rem;
+    margin-right: var(--pad);
+  }
+
+  .page-home .constellation-cassiopeia {
+    width: 6.6rem;
+    height: 2.5rem;
+    top: 4.2rem;
+  }
+
+  .page-home .constellation-orion {
+    width: 6.2rem;
+    height: 8.1rem;
+    top: calc(100% + 1.1rem);
+    right: 0;
+  }
+
+  .page-home .constellation-dipper {
+    top: 23.6rem;
+    width: 7.2rem;
+    height: 2.7rem;
+  }
+
   .page-home .cutout-mavic {
     width: 3.3rem;
     left: -3.15rem;
@@ -1351,7 +1474,8 @@ meter::-moz-meter-bar {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .page-home .sat-craft.is-front .sat-svg {
+  .page-home .sat-craft.is-front .sat-svg,
+  .page-home .star-twinkle {
     animation: none;
   }
 }

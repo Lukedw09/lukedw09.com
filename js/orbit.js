@@ -1,31 +1,27 @@
 (function () {
   var system = document.querySelector(".saturn-system");
-  var moonField = document.querySelector(".moon-field");
   var copy = document.querySelector(".page-home .hero-copy");
   var list = document.querySelector(".page-home .project-index");
-  var mavicRow = document.querySelector(".row-mavic");
   var satRow = document.querySelector(".row-satpass");
   var planetRow = document.querySelector(".row-planetwatch");
   var saturn = system && system.querySelector(".saturn-body");
   var craft = system && system.querySelector(".sat-craft");
-  if (!system || !moonField || !copy || !list || !mavicRow || !satRow || !planetRow || !saturn || !craft) return;
+  if (!system || !copy || !list || !satRow || !planetRow || !saturn || !craft) return;
 
   var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
   var desktop = window.matchMedia("(min-width: 1100px)");
-  var moonSvg = moonField.querySelector(".moon-orbits");
   var backSvg = system.querySelector(".orbit-back");
   var frontSvg = system.querySelector(".orbit-front");
   var moons = [
-    { id: "dione", rx: 0.78, ry: 0.14, period: 22, phase: 1.05, rest: 1.05, size: 20 },
-    { id: "rhea", rx: 0.8, ry: 0.64, period: 34, phase: -0.25, rest: -0.25, size: 28 },
-    { id: "titan", rx: 1, ry: 1, period: 48, phase: -0.72, rest: -0.72, size: 34 }
+    { id: "enceladus", radius: 0.545, period: 18, phase: 0.55, rest: 0.7, size: 5 },
+    { id: "rhea", radius: 0.60, period: 26, phase: 2.45, rest: 2.7, size: 6.5 },
+    { id: "titan", radius: 0.655, period: 38, phase: 4.55, rest: 4.9, size: 8 }
   ];
 
   var layout = null;
   var raf = 0;
   var start = 0;
   var running = false;
-  var textNodes = [];
 
   function visible() {
     return desktop.matches;
@@ -44,17 +40,14 @@
     var E = solveKepler(meanAnomaly, orbit.e);
     var x = orbit.a * (orbit.e - Math.cos(E));
     var y = orbit.b * Math.sin(E);
-    var c = Math.cos(orbit.rot);
-    var s = Math.sin(orbit.rot);
     var dx = -orbit.a * Math.sin(E);
     var dy = orbit.b * Math.cos(E);
     return {
-      x: orbit.fx + x * c - y * s,
-      y: orbit.fy + x * s + y * c,
+      x: orbit.fx + x,
+      y: orbit.fy + y,
       depth: Math.sin(E),
-      tx: dx * c - dy * s,
-      ty: dx * s + dy * c,
-      E: E
+      tx: dx,
+      ty: dy
     };
   }
 
@@ -71,19 +64,8 @@
     return {
       x: orbit.cx + x * c - y * s,
       y: orbit.cy + x * s + y * c,
-      depth: Math.sin(t),
-      tx: -orbit.rx * Math.sin(t),
-      ty: orbit.ry * Math.cos(t)
+      depth: Math.sin(t)
     };
-  }
-
-  function heading(orbit, t) {
-    var p = ellipsePoint(orbit, t);
-    var c = Math.cos(orbit.rot);
-    var s = Math.sin(orbit.rot);
-    var dx = p.tx * c - p.ty * s;
-    var dy = p.tx * s + p.ty * c;
-    return Math.atan2(dy, dx);
   }
 
   function arcPath(orbit, from, to, steps) {
@@ -109,60 +91,35 @@
 
   function moonOrbit(moon) {
     return {
-      cx: layout.moonCx,
-      cy: layout.moonCy,
-      rx: layout.moonRx * moon.rx,
-      ry: layout.moonRy * moon.ry,
-      rot: -16 * Math.PI / 180
+      cx: layout.saturnBox.cx,
+      cy: layout.saturnBox.cy,
+      rx: layout.saturnW * moon.radius,
+      ry: layout.saturnH * moon.radius * 0.42,
+      rot: -10 * Math.PI / 180
     };
-  }
-
-  function collectText() {
-    textNodes = Array.prototype.slice.call(
-      document.querySelectorAll(".page-home .project-index .idx, .page-home .project-index .name, .page-home .project-index .blurb, .page-home .ext-link, .page-home h1, .page-home .lede")
-    );
-  }
-
-  function overlapsText(el) {
-    var box = el.getBoundingClientRect();
-    for (var i = 0; i < textNodes.length; i++) {
-      var range = document.createRange();
-      range.selectNodeContents(textNodes[i]);
-      var text = range.getBoundingClientRect();
-      if (!(box.right < text.left || text.right < box.left || box.bottom < text.top || text.bottom < box.top)) {
-        return true;
-      }
-    }
-    return false;
   }
 
   function measure() {
     if (!visible()) {
       layout = null;
       system.style.display = "none";
-      moonField.style.display = "none";
       return;
     }
 
     var copyBox = copy.getBoundingClientRect();
     var listBox = list.getBoundingClientRect();
-    var mavicBox = mavicRow.getBoundingClientRect();
     var satBox = satRow.getBoundingClientRect();
     var planetBox = planetRow.getBoundingClientRect();
-    var saturnW = Math.min(132, Math.max(96, listBox.left - 28));
+    var clearLeft = planetRow.querySelector(".idx").getBoundingClientRect().left;
+    var moonReach = 0.655;
+    var edge = 8;
+    var saturnW = Math.min(124, Math.max(84, listBox.left - 28));
+    var fitW = (clearLeft - edge - 16) / (moonReach * 2);
+    saturnW = Math.min(saturnW, Math.max(84, fitW));
     var saturnH = saturnW * (310 / 720);
-    var saturnScreenLeft = Math.max(10, listBox.left - saturnW - 8);
-    var saturnScreenTop = planetBox.top + (planetBox.height - saturnH) * 0.5;
-    var moonCxScreen = saturnScreenLeft + saturnW * 0.5;
-    var moonCyScreen = saturnScreenTop + saturnH * 0.52;
-
-    var title = planetRow.querySelector(".name");
-    var titleRange = document.createRange();
-    titleRange.selectNodeContents(title);
-    var titleLeft = titleRange.getBoundingClientRect().left;
-    saturnW = Math.min(saturnW, Math.max(88, titleLeft - 28));
-    saturnH = saturnW * (310 / 720);
-    var focusX = Math.min(titleLeft - saturnW * 0.5 - 10, Math.max(saturnW * 0.5 + 16, listBox.left - saturnW * 0.35));
+    var minFocus = edge + saturnW * moonReach + 6;
+    var maxFocus = clearLeft - 8 - saturnW * moonReach - 6;
+    var focusX = Math.min(maxFocus, Math.max(minFocus, listBox.left - saturnW * 0.42));
     var orbitRight = Math.min(window.innerWidth - 16, listBox.right + Math.max(88, Math.min(250, window.innerWidth - listBox.right - 18)));
     var clearance = saturnW * 0.28 + 28;
     var semiMajor = ((orbitRight - focusX) + clearance) / 2;
@@ -175,47 +132,28 @@
     if (eccentricity <= 0.2 || eccentricity >= 0.92 || orbitRight - orbitLeft < saturnW + 180) {
       layout = null;
       system.style.display = "none";
-      moonField.style.display = "none";
       return;
     }
 
-    var moonRx = Math.min(window.innerWidth - moonCxScreen - 28, Math.max(listBox.right - moonCxScreen + 120, 300));
-    var moonRy = Math.max(240, moonCyScreen - (mavicBox.top + 10));
-    var footer = document.querySelector(".site-footer");
-    var footerTop = footer ? footer.getBoundingClientRect().top : orbitBottom + 40;
-    var topScreen = Math.min(orbitTop, mavicBox.top - 8);
-    var bottomScreen = Math.min(footerTop - 6, Math.max(orbitBottom + 8, moonCyScreen + 70));
-    var leftScreen = Math.min(orbitLeft, moonCxScreen - moonRx - 20, 4);
-    var rightScreen = Math.max(orbitRight, moonCxScreen + moonRx + 20);
-    leftScreen = Math.max(0, leftScreen);
-    rightScreen = Math.min(window.innerWidth, rightScreen);
-
+    var leftScreen = Math.max(0, orbitLeft - 24);
+    var rightScreen = Math.min(window.innerWidth, orbitRight + 24);
+    var topScreen = orbitTop - 24;
+    var bottomScreen = orbitBottom + 24;
     var width = rightScreen - leftScreen;
     var height = bottomScreen - topScreen;
+
     system.style.display = "block";
-    moonField.style.display = "block";
     system.style.left = (leftScreen - copyBox.left) + "px";
     system.style.top = (topScreen - copyBox.top) + "px";
     system.style.width = width + "px";
     system.style.height = height + "px";
-    moonField.style.left = system.style.left;
-    moonField.style.top = system.style.top;
-    moonField.style.width = system.style.width;
-    moonField.style.height = system.style.height;
 
+    var orbitCx = focusX + semiMajor * eccentricity;
+    var saturnScreenLeft = focusX - saturnW * 0.5;
+    var saturnScreenTop = orbitCy - saturnH * 0.52;
     saturn.style.width = saturnW + "px";
     saturn.style.left = (saturnScreenLeft - leftScreen) + "px";
     saturn.style.top = (saturnScreenTop - topScreen) + "px";
-
-    var orbitCx = focusX + semiMajor * eccentricity;
-    saturnScreenLeft = focusX - saturnW * 0.5;
-    saturnScreenTop = orbitCy - saturnH * 0.52;
-    saturn.style.left = (saturnScreenLeft - leftScreen) + "px";
-    saturn.style.top = (saturnScreenTop - topScreen) + "px";
-    moonCxScreen = focusX;
-    moonCyScreen = orbitCy;
-    moonRx = Math.min(window.innerWidth - moonCxScreen - 28, Math.max(listBox.right - moonCxScreen + 120, 300));
-    moonRy = Math.max(240, moonCyScreen - (mavicBox.top + 10));
 
     var satOrbit = {
       cx: orbitCx - leftScreen,
@@ -232,10 +170,8 @@
 
     layout = {
       satOrbit: satOrbit,
-      moonCx: moonCxScreen - leftScreen,
-      moonCy: moonCyScreen - topScreen,
-      moonRx: moonRx,
-      moonRy: moonRy,
+      saturnW: saturnW,
+      saturnH: saturnH,
       saturnBox: {
         cx: saturnScreenLeft - leftScreen + saturnW * 0.5,
         cy: saturnScreenTop - topScreen + saturnH * 0.52,
@@ -244,32 +180,28 @@
       }
     };
 
-    setSvgSize(moonSvg, width, height);
     setSvgSize(backSvg, width, height);
     setSvgSize(frontSvg, width, height);
     setPath(backSvg, ".orbit-sat-back", arcPath(satOrbit, 0, Math.PI, 72));
     setPath(frontSvg, ".orbit-sat-front", arcPath(satOrbit, Math.PI, Math.PI * 2, 72));
 
     moons.forEach(function (moon) {
-      setPath(moonSvg, '.orbit-moon[data-moon="' + moon.id + '"]', arcPath(moonOrbit(moon), 0, Math.PI * 2, 96));
-      var el = moonField.querySelector('.saturn-moon[data-moon="' + moon.id + '"]');
+      var el = system.querySelector('.saturn-moon[data-moon="' + moon.id + '"]');
       if (el) {
         el.style.width = moon.size + "px";
         el.style.height = moon.size + "px";
       }
     });
-    collectText();
   }
 
-  function placeBody(el, orbit, t, extraScale) {
+  function placeMoon(el, orbit, t) {
     var p = ellipsePoint(orbit, t);
     var front = p.depth >= 0;
-    var depthScale = 0.82 + 0.18 * ((p.depth + 1) / 2);
-    var scale = depthScale * (extraScale || 1);
+    var scale = 0.86 + 0.14 * ((p.depth + 1) / 2);
     el.style.transform = "translate(" + p.x.toFixed(2) + "px," + p.y.toFixed(2) + "px) translate(-50%,-50%) scale(" + scale.toFixed(3) + ")";
+    el.style.opacity = front ? "0.95" : "0.7";
     el.classList.toggle("is-behind", !front);
     el.classList.toggle("is-front", front);
-    return p;
   }
 
   function nearSaturn(p) {
@@ -292,11 +224,8 @@
     if (!layout) return;
     var satM = reduceMotion.matches ? 2.4 : (time / 1000) * (Math.PI * 2 / 28);
     var satPoint = keplerPoint(layout.satOrbit, satM);
-    var satFront = satPoint.depth >= 0;
     var satScale = 0.86 + 0.14 * ((satPoint.depth + 1) / 2);
     craft.style.transform = "translate(" + satPoint.x.toFixed(2) + "px," + satPoint.y.toFixed(2) + "px) translate(-50%,-50%) scale(" + satScale.toFixed(3) + ") rotate(" + (keplerHeading(layout.satOrbit, satM) * 180 / Math.PI).toFixed(2) + "deg)";
-    craft.classList.toggle("is-behind", !satFront);
-    craft.classList.toggle("is-front", satFront);
     var behindSaturn = satPoint.depth < 0 && nearSaturn(satPoint);
     craft.classList.toggle("is-behind", behindSaturn);
     craft.classList.toggle("is-front", !behindSaturn);
@@ -304,13 +233,10 @@
     if (hitsSaturn(satPoint)) craft.style.opacity = "0.4";
 
     moons.forEach(function (moon) {
-      var el = moonField.querySelector('.saturn-moon[data-moon="' + moon.id + '"]');
+      var el = system.querySelector('.saturn-moon[data-moon="' + moon.id + '"]');
       if (!el) return;
-      var t = (reduceMotion.matches ? moon.rest : moon.phase + (time / 1000) * (Math.PI * 2 / moon.period));
-      placeBody(el, moonOrbit(moon), t, 1);
-      var dim = overlapsText(el);
-      el.classList.toggle("is-dim", dim);
-      el.style.opacity = dim ? "0.64" : "0.98";
+      var t = reduceMotion.matches ? moon.rest : moon.phase + (time / 1000) * (Math.PI * 2 / moon.period);
+      placeMoon(el, moonOrbit(moon), t);
     });
   }
 
