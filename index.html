@@ -24,7 +24,28 @@
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/css/site.css">
 </head>
-<body>
+<body class="page-home">
+  <div class="starfield" aria-hidden="true">
+    <svg class="starfield-sky" focusable="false"></svg>
+  </div>
+  <svg class="constellation constellation-cassiopeia" viewBox="0 0 180 100" aria-hidden="true" focusable="false">
+    <path d="M16.4 10.0 L56.4 48.5 L97.1 43.1 L119.8 90.0 L163.6 60.7"/>
+    <circle cx="163.6" cy="60.7" r="2.2"/>
+    <circle cx="119.8" cy="90.0" r="2.3"/>
+    <circle cx="97.1" cy="43.1" r="2.4"/>
+    <circle cx="56.4" cy="48.5" r="2.1"/>
+    <circle cx="16.4" cy="10.0" r="2.0"/>
+  </svg>
+  <svg class="constellation constellation-dipper" viewBox="0 0 240 132" aria-hidden="true" focusable="false">
+    <path d="M14.6 122.0 L44.6 71.5 L82.7 62.1 L131.8 52.5 L223.0 10.0 L225.4 58.3 L159.3 82.5 L131.8 52.5"/>
+    <circle class="star-alkaid" cx="14.6" cy="122.0" r="2.5"/>
+    <circle cx="44.6" cy="71.5" r="2.3"/>
+    <circle cx="82.7" cy="62.1" r="2.4"/>
+    <circle cx="131.8" cy="52.5" r="2.0"/>
+    <circle cx="159.3" cy="82.5" r="2.2"/>
+    <circle cx="225.4" cy="58.3" r="2.2"/>
+    <circle class="star-dubhe" cx="223.0" cy="10.0" r="2.6"/>
+  </svg>
   <a class="skip" href="#content">Skip to content</a>
   <header class="site-header">
     <a class="brand" href="/"><svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><ellipse cx="16" cy="17" rx="13" ry="5" fill="none" stroke="#edf2f6" stroke-width="1.3" transform="rotate(-20 16 17)"/><path d="M8.5 23L16 9l7.5 14" fill="none" stroke="#e4c07a" stroke-width="2.4"/></svg> Luke de Wet</a>
@@ -42,7 +63,8 @@
         <h1>Luke de Wet</h1>
         <p class="lede">Aspiring aerospace engineer building drones, data loggers, and a lunar power rover.</p>
         <ol class="project-index">
-          <li>
+          <li class="row-mavic">
+            <img class="cutout cutout-mavic" src="/assets/home/mavic.webp" width="720" height="679" alt="" aria-hidden="true" decoding="async">
             <a class="row-link" href="/projects/#mavic">
               <span class="idx">01</span>
               <span class="name">Mavic Mini logger</span>
@@ -63,14 +85,16 @@
               <span class="blurb">Beaming solar power with a laser to a photovoltaic receiver.</span>
             </a>
           </li>
-          <li>
+          <li class="row-moonbase">
+            <img class="cutout cutout-sol1" src="/assets/home/sol1.webp" width="515" height="787" alt="" aria-hidden="true" decoding="async">
             <a class="row-link" href="/projects/#moonbase">
               <span class="idx">04</span>
               <span class="name">Moon Base Challenge</span>
               <span class="blurb">SOL-1, a vertical solar rover for power at the lunar south pole.</span>
             </a>
           </li>
-          <li>
+          <li class="row-astraeus">
+            <img class="cutout cutout-astraeus" src="/assets/home/astraeus.webp" width="635" height="424" alt="" aria-hidden="true" decoding="async">
             <a class="row-link" href="/projects/#astraeus">
               <span class="idx">05</span>
               <span class="name">Astraeus</span>
@@ -94,23 +118,27 @@
             </a>
             <a class="ext-link" href="https://starbaselaunchapp.lukedw09.com/" aria-label="StarbaseLaunchApp site">Site</a>
           </li>
-          <li>
-            <a class="row-link" href="/projects/#satpass">
-              <span class="idx">08</span>
-              <span class="name">SatPass</span>
-              <span class="blurb">When bright satellites cross the sky.</span>
-            </a>
-            <a class="ext-link" href="https://satpass.lukedw09.com/" aria-label="SatPass site">Site</a>
-          </li>
-          <li>
+          <li class="row-moonwatch">
+            <span class="cutout cutout-moon" aria-hidden="true">
+              <img src="/assets/home/moon.webp" width="640" height="640" alt="" decoding="async">
+              <canvas class="moon-phase" width="640" height="640"></canvas>
+            </span>
             <a class="row-link" href="/projects/#moonwatch">
-              <span class="idx">09</span>
+              <span class="idx">08</span>
               <span class="name">MoonWatch</span>
               <span class="blurb">The Moon from your location, with solar and lunar eclipses.</span>
             </a>
             <a class="ext-link" href="https://moonwatch.lukedw09.com" aria-label="MoonWatch site">Site</a>
           </li>
-          <li>
+          <li class="row-satpass">
+            <a class="row-link" href="/projects/#satpass">
+              <span class="idx">09</span>
+              <span class="name">SatPass</span>
+              <span class="blurb">When bright satellites cross the sky.</span>
+            </a>
+            <a class="ext-link" href="https://satpass.lukedw09.com/" aria-label="SatPass site">Site</a>
+          </li>
+          <li class="row-planetwatch">
             <a class="row-link" href="/projects/#planetwatch">
               <span class="idx">10</span>
               <span class="name">PlanetWatch</span>
@@ -119,6 +147,53 @@
             <a class="ext-link" href="https://planetwatch.lukedw09.com/" aria-label="PlanetWatch site">Site</a>
           </li>
         </ol>
+        <div class="saturn-system" aria-hidden="true">
+          <svg class="orbit-svg orbit-back" focusable="false"></svg>
+          <img class="saturn-body" src="/assets/home/saturn.webp" width="720" height="310" alt="" decoding="async">
+          <span class="saturn-moon moon-enceladus" data-moon="enceladus"></span>
+          <span class="saturn-moon moon-rhea" data-moon="rhea"></span>
+          <span class="saturn-moon moon-titan" data-moon="titan"></span>
+          <svg class="orbit-svg orbit-front" focusable="false"></svg>
+          <div class="sat-craft">
+            <svg class="sat-svg" viewBox="0 0 72 34" focusable="false">
+              <defs>
+                <linearGradient id="sat-foil" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0" stop-color="#f3e2b0"/>
+                  <stop offset="0.45" stop-color="#d4ae5c"/>
+                  <stop offset="1" stop-color="#9a7428"/>
+                </linearGradient>
+                <linearGradient id="sat-panel" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0" stop-color="#2a6cb0"/>
+                  <stop offset="1" stop-color="#12345c"/>
+                </linearGradient>
+              </defs>
+              <g class="sat-wing sat-wing-left">
+                <rect x="1.2" y="11.2" width="23.2" height="11.6" rx="0.7" fill="#0c1b30" stroke="#8aa4bc" stroke-width="0.6"/>
+                <rect x="2.4" y="12.4" width="6.4" height="9.2" fill="url(#sat-panel)"/>
+                <rect x="9.4" y="12.4" width="6.4" height="9.2" fill="#184878"/>
+                <rect x="16.4" y="12.4" width="6.4" height="9.2" fill="url(#sat-panel)"/>
+                <path d="M8.8 11.2v11.6M15.8 11.2v11.6" stroke="#c5d4e2" stroke-width="0.45"/>
+                <path d="M24.4 17H28" stroke="#d5dee6" stroke-width="1.1"/>
+              </g>
+              <g class="sat-wing sat-wing-right">
+                <rect x="47.6" y="11.2" width="23.2" height="11.6" rx="0.7" fill="#0c1b30" stroke="#8aa4bc" stroke-width="0.6"/>
+                <rect x="48.8" y="12.4" width="6.4" height="9.2" fill="url(#sat-panel)"/>
+                <rect x="55.8" y="12.4" width="6.4" height="9.2" fill="#184878"/>
+                <rect x="62.8" y="12.4" width="6.4" height="9.2" fill="url(#sat-panel)"/>
+                <path d="M55.2 11.2v11.6M62.2 11.2v11.6" stroke="#c5d4e2" stroke-width="0.45"/>
+                <path d="M44 17h3.6" stroke="#d5dee6" stroke-width="1.1"/>
+              </g>
+              <rect x="27.4" y="9.4" width="17.2" height="15.2" rx="1.3" fill="url(#sat-foil)" stroke="#f0ddb0" stroke-width="0.6"/>
+              <rect x="29.2" y="11.2" width="6.2" height="3.4" rx="0.4" fill="#fff4d2" opacity="0.55"/>
+              <rect x="36.4" y="16.6" width="6.2" height="5.4" rx="0.4" fill="#b8892f" opacity="0.55"/>
+              <path d="M36 9.4V6.2" stroke="#d7e1ea" stroke-width="0.8"/>
+              <ellipse cx="36" cy="5.2" rx="5.1" ry="2.15" fill="#e7eef4" stroke="#9aafc0" stroke-width="0.55"/>
+              <ellipse cx="36" cy="5.2" rx="2.1" ry="0.85" fill="#8aa0b3"/>
+              <circle cx="36" cy="5.2" r="0.55" fill="#f4f7fa"/>
+              <path d="M32.2 9.4h7.6" stroke="#efe0b4" stroke-width="0.5"/>
+            </svg>
+          </div>
+        </div>
       </div>
       <figure class="portrait">
         <div class="portrait-frame">
@@ -132,6 +207,31 @@
           <span>Starbase</span>
           <span>Ship in the chopsticks</span>
         </figcaption>
+        <svg class="constellation constellation-orion" viewBox="0 0 220 300" aria-hidden="true" focusable="false">
+          <path d="M54.2 130.6 L123.2 140.4 L107.4 201.6 L97.8 210.0 L87.3 216.8 L54.2 130.6 M100.2 107.3 L54.2 130.6 M100.2 107.3 L123.2 140.4 M87.3 216.8 L71.3 288.0 L147.6 274.5 L107.4 201.6"/>
+          <path class="constellation-faint" d="M54.2 130.6 L37.7 110.0 L15.7 67.9 M37.7 110.0 L34.1 13.3 M34.1 13.3 L56.0 12.0 M123.2 140.4 L204.3 134.7 M192.7 105.3 L202.5 116.8 L204.3 134.7 L201.1 147.2 L194.2 176.4 L184.3 183.1 M97.8 210.0 L99.7 243.5 L99.9 248.6 L99.6 253.3"/>
+          <ellipse class="orion-nebula" cx="99.9" cy="248.6" rx="7.5" ry="5.2"/>
+          <circle class="star-chi" cx="56.0" cy="12.0" r="1.15"/>
+          <circle class="star-chi" cx="34.1" cy="13.3" r="1.2"/>
+          <circle class="star-chi" cx="15.7" cy="67.9" r="1.15"/>
+          <circle class="star-chi" cx="37.7" cy="110.0" r="1.25"/>
+          <circle class="star-betelgeuse" cx="54.2" cy="130.6" r="3.3"/>
+          <circle class="star-meissa" cx="100.2" cy="107.3" r="1.6"/>
+          <circle class="star-bellatrix" cx="123.2" cy="140.4" r="2.4"/>
+          <circle class="star-bow" cx="192.7" cy="105.3" r="1.15"/>
+          <circle class="star-bow" cx="202.5" cy="116.8" r="1.2"/>
+          <circle class="star-bow" cx="204.3" cy="134.7" r="1.45"/>
+          <circle class="star-bow" cx="201.1" cy="147.2" r="1.25"/>
+          <circle class="star-bow" cx="194.2" cy="176.4" r="1.25"/>
+          <circle class="star-bow" cx="184.3" cy="183.1" r="1.15"/>
+          <circle cx="87.3" cy="216.8" r="2.15"/>
+          <circle cx="97.8" cy="210.0" r="2.35"/>
+          <circle cx="107.4" cy="201.6" r="2.05"/>
+          <circle class="star-sword" cx="99.7" cy="243.5" r="1.15"/>
+          <circle class="star-sword" cx="99.6" cy="253.3" r="1.25"/>
+          <circle cx="71.3" cy="288.0" r="2.0"/>
+          <circle class="star-rigel" cx="147.6" cy="274.5" r="3.15"/>
+        </svg>
       </figure>
     </div>
   </main>
@@ -147,5 +247,8 @@
     </div>
   </footer>
   <script src="/js/nav.js"></script>
+  <script src="/js/stars.js"></script>
+  <script src="/js/orbit.js"></script>
+  <script src="/js/moon.js"></script>
 </body>
 </html>
