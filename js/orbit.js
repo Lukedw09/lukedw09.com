@@ -22,6 +22,9 @@
   var raf = 0;
   var start = 0;
   var running = false;
+  var orbitPeriod = 28;
+  var trailSeconds = 1.8;
+  var trailSteps = 18;
 
   function visible() {
     return desktop.matches;
@@ -68,21 +71,6 @@
     };
   }
 
-  function arcPath(orbit, from, to, steps) {
-    var d = "";
-    for (var i = 0; i <= steps; i++) {
-      var t = from + (to - from) * (i / steps);
-      var p = ellipsePoint(orbit, t);
-      d += (i === 0 ? "M" : "L") + p.x.toFixed(2) + " " + p.y.toFixed(2);
-    }
-    return d;
-  }
-
-  function setPath(svg, selector, d) {
-    var node = svg.querySelector(selector);
-    if (node) node.setAttribute("d", d);
-  }
-
   function setSvgSize(svg, width, height) {
     svg.setAttribute("viewBox", "0 0 " + width + " " + height);
     svg.setAttribute("width", width);
@@ -103,6 +91,8 @@
     if (!visible()) {
       layout = null;
       system.style.display = "none";
+      backSvg.replaceChildren();
+      frontSvg.replaceChildren();
       return;
     }
 
@@ -132,6 +122,8 @@
     if (eccentricity <= 0.2 || eccentricity >= 0.92 || orbitRight - orbitLeft < saturnW + 180) {
       layout = null;
       system.style.display = "none";
+      backSvg.replaceChildren();
+      frontSvg.replaceChildren();
       return;
     }
 
@@ -182,8 +174,8 @@
 
     setSvgSize(backSvg, width, height);
     setSvgSize(frontSvg, width, height);
-    setPath(backSvg, ".orbit-sat-back", arcPath(satOrbit, 0, Math.PI, 72));
-    setPath(frontSvg, ".orbit-sat-front", arcPath(satOrbit, Math.PI, Math.PI * 2, 72));
+    backSvg.replaceChildren();
+    frontSvg.replaceChildren();
 
     moons.forEach(function (moon) {
       var el = system.querySelector('.saturn-moon[data-moon="' + moon.id + '"]');
@@ -220,10 +212,45 @@
     return dx * dx + dy * dy < 1.05;
   }
 
+  function satelliteAnomaly(time) {
+    return reduceMotion.matches ? 2.4 : (time / 1000) * (Math.PI * 2 / orbitPeriod);
+  }
+
+  function trailSegment(orbit, fromM, toM) {
+    var d = "";
+    for (var i = 0; i <= 4; i++) {
+      var p = keplerPoint(orbit, fromM + (toM - fromM) * (i / 4));
+      d += (i === 0 ? "M" : "L") + p.x.toFixed(2) + " " + p.y.toFixed(2);
+    }
+    return d;
+  }
+
+  function drawTrail(time) {
+    var orbit = layout.satOrbit;
+    var headM = satelliteAnomaly(time);
+    var span = (trailSeconds / orbitPeriod) * Math.PI * 2;
+    backSvg.replaceChildren();
+    frontSvg.replaceChildren();
+    for (var i = 0; i < trailSteps; i++) {
+      var fromM = headM - span * (1 - i / trailSteps);
+      var toM = headM - span * (1 - (i + 1) / trailSteps);
+      var mid = keplerPoint(orbit, (fromM + toM) / 2);
+      var along = (i + 1) / trailSteps;
+      var fade = Math.pow(along, 1.45);
+      var path = document.createElementNS("http://www.w3.org/2000/svg", "path");
+      path.setAttribute("class", "orbit-track sat-trail");
+      path.setAttribute("d", trailSegment(orbit, fromM, toM));
+      path.setAttribute("stroke", "rgba(244, 232, 196, " + (0.74 * fade).toFixed(3) + ")");
+      path.setAttribute("stroke-width", (0.4 + 1.7 * fade).toFixed(2));
+      (mid.depth < 0 ? backSvg : frontSvg).appendChild(path);
+    }
+  }
+
   function render(time) {
     if (!layout) return;
-    var satM = reduceMotion.matches ? 2.4 : (time / 1000) * (Math.PI * 2 / 28);
+    var satM = satelliteAnomaly(time);
     var satPoint = keplerPoint(layout.satOrbit, satM);
+    drawTrail(time);
     var satScale = 0.86 + 0.14 * ((satPoint.depth + 1) / 2);
     craft.style.transform = "translate(" + satPoint.x.toFixed(2) + "px," + satPoint.y.toFixed(2) + "px) translate(-50%,-50%) scale(" + satScale.toFixed(3) + ") rotate(" + (keplerHeading(layout.satOrbit, satM) * 180 / Math.PI).toFixed(2) + "deg)";
     var behindSaturn = satPoint.depth < 0 && nearSaturn(satPoint);

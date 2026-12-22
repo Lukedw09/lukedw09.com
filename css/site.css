@@ -1316,11 +1316,10 @@ meter::-moz-meter-bar {
   pointer-events: none;
 }
 
-.page-home .orbit-sat-back,
-.page-home .orbit-sat-front {
-  stroke: rgba(226, 234, 242, 0.9);
-  stroke-width: 1.5;
-  stroke-dasharray: 3.5 4.5;
+.page-home .sat-trail {
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }
 
 .page-home .saturn-moon,
