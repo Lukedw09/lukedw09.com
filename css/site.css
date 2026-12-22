@@ -1131,12 +1131,20 @@ meter::-moz-meter-bar {
   overflow: visible;
 }
 
+.page-home .project-index {
+  position: relative;
+  z-index: 2;
+}
+
 .page-home .project-index li {
   position: relative;
+  z-index: 2;
+  background: var(--bg);
 }
 
 .page-home .cutout,
-.page-home .saturn-system {
+.page-home .saturn-system,
+.page-home .moon-field {
   display: none;
 }
 
@@ -1149,9 +1157,16 @@ meter::-moz-meter-bar {
   user-select: none;
 }
 
+.page-home .moon-field {
+  position: absolute;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
 .page-home .saturn-system {
   position: absolute;
-  z-index: 2;
+  z-index: 3;
   pointer-events: none;
   overflow: visible;
 }
@@ -1165,20 +1180,24 @@ meter::-moz-meter-bar {
   pointer-events: none;
 }
 
+.page-home .moon-orbits {
+  z-index: 0;
+}
+
 .page-home .orbit-back {
-  z-index: 1;
+  z-index: 3;
 }
 
 .page-home .saturn-body {
   position: absolute;
-  z-index: 3;
+  z-index: 4;
   max-width: none;
   height: auto;
   filter: drop-shadow(0 0 10px rgba(232, 214, 164, 0.22));
 }
 
 .page-home .orbit-front {
-  z-index: 4;
+  z-index: 5;
 }
 
 .page-home .orbit-track {
@@ -1190,16 +1209,15 @@ meter::-moz-meter-bar {
 
 .page-home .orbit-sat-back,
 .page-home .orbit-sat-front {
-  stroke: rgba(214, 226, 236, 0.82);
-  stroke-width: 1.35;
+  stroke: rgba(226, 234, 242, 0.9);
+  stroke-width: 1.5;
   stroke-dasharray: 3.5 4.5;
 }
 
-.page-home .orbit-moon-back,
-.page-home .orbit-moon-front {
-  stroke: rgba(214, 200, 160, 0.55);
-  stroke-width: 0.9;
-  stroke-dasharray: 1.5 3.5;
+.page-home .orbit-moon {
+  stroke: rgba(214, 200, 160, 0.46);
+  stroke-width: 1.15;
+  stroke-dasharray: 4 6;
 }
 
 .page-home .saturn-moon,
@@ -1207,32 +1225,38 @@ meter::-moz-meter-bar {
   position: absolute;
   left: 0;
   top: 0;
-  z-index: 5;
   pointer-events: none;
 }
 
-.page-home .saturn-moon.is-behind,
-.page-home .sat-craft.is-behind {
-  z-index: 2;
-}
-
-.page-home .saturn-moon.is-front,
-.page-home .sat-craft.is-front {
-  z-index: 5;
-}
-
 .page-home .saturn-moon {
+  z-index: 1;
   border-radius: 50%;
-  background: radial-gradient(circle at 32% 30%, #f4efe2 0%, #cfc3a4 46%, #8d8168 100%);
-  box-shadow: 0 0 4px rgba(244, 236, 214, 0.35);
+  background: radial-gradient(circle at 32% 28%, #f7f1e4 0%, #d5c7a6 42%, #8d8168 100%);
+  box-shadow: inset -3px -2px 6px rgba(40, 32, 18, 0.35), 0 0 8px rgba(244, 236, 214, 0.22);
 }
 
-.page-home .moon-enceladus {
-  background: radial-gradient(circle at 32% 30%, #f7fbff 0%, #d5e4ef 50%, #8aa0b0 100%);
+.page-home .saturn-moon.is-dim {
+  filter: saturate(0.7) brightness(0.85);
+}
+
+.page-home .sat-craft {
+  z-index: 6;
+}
+
+.page-home .sat-craft.is-behind {
+  z-index: 3;
+}
+
+.page-home .moon-dione {
+  background: radial-gradient(circle at 32% 28%, #f4f7fb 0%, #c9d5e2 46%, #7f8ea0 100%);
+}
+
+.page-home .moon-rhea {
+  background: radial-gradient(circle at 32% 28%, #f3eee4 0%, #cfc3ae 48%, #867b68 100%);
 }
 
 .page-home .moon-titan {
-  background: radial-gradient(circle at 32% 30%, #f0d7a0 0%, #d4a45a 48%, #8a6230 100%);
+  background: radial-gradient(circle at 32% 28%, #f6ddb0 0%, #d7a45c 46%, #8a5e2c 100%);
 }
 
 .page-home .sat-craft {
@@ -1259,8 +1283,9 @@ meter::-moz-meter-bar {
 }
 
 @media (min-width: 1100px) {
-  .page-home {
-    overflow-x: clip;
+  html:has(body.page-home),
+  body.page-home {
+    overflow-x: hidden;
   }
 
   .page-home h1 {
@@ -1268,7 +1293,8 @@ meter::-moz-meter-bar {
   }
 
   .page-home .cutout,
-  .page-home .saturn-system {
+  .page-home .saturn-system,
+  .page-home .moon-field {
     display: block;
   }
 
