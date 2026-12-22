@@ -4,12 +4,12 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Projects · Luke de Wet</title>
-  <meta name="description" content="I built a Mavic Mini flight logger, a DHT11 logging experiment, a laser power-beaming demo, the Moon Base Challenge, Astraeus, FlightLog, StarbaseLaunchApp, SatPass, and MoonWatch.">
+  <meta name="description" content="I built a Mavic Mini flight logger, a DHT11 logging experiment, a laser power-beaming demo, the Moon Base Challenge, Astraeus, FlightLog, StarbaseLaunchApp, SatPass, MoonWatch, and PlanetWatch.">
   <link rel="canonical" href="https://lukedw09.com/projects/">
   <meta property="og:site_name" content="Luke de Wet">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Projects · Luke de Wet">
-  <meta property="og:description" content="I built a Mavic Mini flight logger, a DHT11 logging experiment, a laser power-beaming demo, the Moon Base Challenge, Astraeus, FlightLog, StarbaseLaunchApp, SatPass, and MoonWatch.">
+  <meta property="og:description" content="I built a Mavic Mini flight logger, a DHT11 logging experiment, a laser power-beaming demo, the Moon Base Challenge, Astraeus, FlightLog, StarbaseLaunchApp, SatPass, MoonWatch, and PlanetWatch.">
   <meta property="og:url" content="https://lukedw09.com/projects/">
   <meta property="og:image" content="https://lukedw09.com/assets/hero-starbase.jpg">
   <meta property="og:image:alt" content="Luke standing at Starbase in front of the launch tower, with Ship held in the chopsticks.">
@@ -18,7 +18,7 @@
   <meta property="og:image:height" content="1400">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Projects · Luke de Wet">
-  <meta name="twitter:description" content="I built a Mavic Mini flight logger, a DHT11 logging experiment, a laser power-beaming demo, the Moon Base Challenge, Astraeus, FlightLog, StarbaseLaunchApp, SatPass, and MoonWatch.">
+  <meta name="twitter:description" content="I built a Mavic Mini flight logger, a DHT11 logging experiment, a laser power-beaming demo, the Moon Base Challenge, Astraeus, FlightLog, StarbaseLaunchApp, SatPass, MoonWatch, and PlanetWatch.">
   <meta name="twitter:image" content="https://lukedw09.com/assets/hero-starbase.jpg">
   <meta name="twitter:image:alt" content="Luke standing at Starbase in front of the launch tower, with Ship held in the chopsticks.">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -38,7 +38,7 @@
   </header>
   <main id="content">
     <div class="wrap">
-      <p class="kicker">09 records</p>
+      <p class="kicker">10 records</p>
       <h1 class="page-title">Projects</h1>
       <div class="stack section">
         <article class="project" id="mavic">
@@ -266,19 +266,53 @@
               <span class="shot-zoom">Enlarge</span>
             </button>
           </div>
+          <div class="shot-grid">
+            <button type="button" class="shot" aria-haspopup="dialog">
+              <img src="/assets/projects/moonwatch-solar.webp" width="1600" height="900" alt="MoonWatch solar eclipse from Los Angeles: the Sun on screen with the Moon covering about half the disk, lander markers hidden, and the location set to Los Angeles." loading="lazy" decoding="async">
+              <span class="shot-zoom">Enlarge</span>
+            </button>
+            <button type="button" class="shot" aria-haspopup="dialog">
+              <img src="/assets/projects/moonwatch-lunar.webp" width="1600" height="900" alt="MoonWatch total lunar eclipse from Los Angeles: the Moon in Earth's umbra with a copper blood-moon disk, crater labels, and the location set to Los Angeles." loading="lazy" decoding="async">
+              <span class="shot-zoom">Enlarge</span>
+            </button>
+          </div>
           <div class="project-videos">
             <div class="video-frame">
               <iframe src="https://www.youtube-nocookie.com/embed/qHjdCq_8t8c" title="MoonWatch Phases 2026-2028" width="560" height="315" loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
             </div>
           </div>
           </div>
-          <p>I built MoonWatch, a web app that shows the Moon right now from your location, on a phone or a PC. It was inspired by NASA Goddard SVS's 2027 Moon Phases visualization.</p>
+          <p>I built MoonWatch, a web app that shows the Moon right now from your location, on a phone or a PC. It was inspired by NASA Goddard SVS's 2027 Moon Phases visualization. It also simulates solar and lunar eclipses from that place, and the Lunar Soil Explorer maps the ground up close.</p>
           <p>The Moon is a 3D model from NASA's CGI Moon Kit (LRO LROC color and LOLA relief), with the live terminator. The ephemeris runs in the browser. I checked it against NASA SVS's hourly 2027 table, all 8,760 hours: illumination within 0.01 percentage points, distance within 53 km, and apparent diameter within 0.32 arcsec.</p>
           <p>Imagery and data are from NASA SVS.</p>
           <p class="link-row">
             <a href="https://moonwatch.lukedw09.com">moonwatch.lukedw09.com</a>
             <a href="https://github.com/Lukedw09/Moon">github.com/Lukedw09/Moon</a>
             <a href="https://www.youtube.com/shorts/iGijDltM5x8">2026 in one minute</a>
+          </p>
+        </article>
+
+        <article class="project" id="planetwatch">
+          <p class="kicker">10 <span class="status status-live">Live</span></p>
+          <h2>PlanetWatch</h2>
+          <p class="aka">The planets from your location</p>
+          <div class="project-media">
+          <div class="project-shots shot-row">
+            <button type="button" class="shot shot-wide" aria-haspopup="dialog">
+              <img src="/assets/projects/planetwatch-1.webp" width="1600" height="900" alt="PlanetWatch on a wide screen: Saturn with 3D rings and labeled moons, an orbit diagram, a sky compass, and a distance bar. The location is Los Angeles." loading="lazy" decoding="async">
+              <span class="shot-zoom">Enlarge</span>
+            </button>
+            <button type="button" class="shot shot-phone" aria-haspopup="dialog">
+              <img src="/assets/projects/planetwatch-3.webp" width="1170" height="2430" alt="PlanetWatch on a phone, showing Saturn with rings, Tethys and Dione, a distance bar, and moon positions. The location is Los Angeles." loading="lazy" decoding="async">
+              <span class="shot-zoom">Enlarge</span>
+            </button>
+          </div>
+          </div>
+          <p>I built PlanetWatch, a sister app to MoonWatch for Mercury through Neptune. It shows each planet from your location, on a phone or a PC, with the live 3D phase and lighting. It opens on Los Angeles.</p>
+          <p>The globes use NASA imagery, with real NASA/USGS spacecraft moon maps. A sky compass, celestial orbit map, distance bar, and location picker sit around the planet. Saturn's rings follow the true sub-Earth tilt.</p>
+          <p class="link-row">
+            <a href="https://planetwatch.lukedw09.com/">planetwatch.lukedw09.com</a>
+            <a href="https://github.com/Lukedw09/PlanetWatch">github.com/Lukedw09/PlanetWatch</a>
           </p>
         </article>
       </div>
