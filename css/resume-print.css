@@ -67,7 +67,7 @@ body.page-resume .contact-line {
   color: #3d4a5c;
   font-size: 7.7pt;
   letter-spacing: 0;
-  white-space: nowrap;
+  white-space: normal;
 }
 
 body.page-resume .contact-line a,
