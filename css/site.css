@@ -812,7 +812,7 @@ figcaption {
 .interest-grid {
   display: grid;
   gap: 0.9rem;
-  align-items: start;
+  align-items: stretch;
 }
 
 .interest-card {
@@ -868,6 +868,31 @@ figcaption {
 
 .interest-pair .interest-media img {
   aspect-ratio: 1 / 1;
+}
+
+.interest-pair figcaption {
+  gap: 0.4rem;
+  font-size: 0.66rem;
+  letter-spacing: 0.05em;
+}
+
+@media (max-width: 759px) {
+  .interest-pair figcaption {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.12rem;
+  }
+}
+
+.interest-media-plot img {
+  aspect-ratio: 1600 / 1160;
+  object-fit: contain;
+  background: #1c1c1c;
+}
+
+.interest-media-contain img {
+  object-fit: contain;
+  background: #f4f6f8;
 }
 
 .lately-list {
