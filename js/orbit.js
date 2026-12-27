@@ -4,10 +4,9 @@
   var list = document.querySelector(".page-home .project-index");
   var satRow = document.querySelector(".row-satpass");
   var planetRow = document.querySelector(".row-planetwatch");
-  var lowerRow = document.querySelector(".row-differentialequations") || planetRow;
   var saturn = system && system.querySelector(".saturn-body");
   var craft = system && system.querySelector(".sat-craft");
-  if (!system || !copy || !list || !satRow || !planetRow || !lowerRow || !saturn || !craft) return;
+  if (!system || !copy || !list || !satRow || !planetRow || !saturn || !craft) return;
 
   var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
   var desktop = window.matchMedia("(min-width: 1100px)");
@@ -100,7 +99,7 @@
     var copyBox = copy.getBoundingClientRect();
     var listBox = list.getBoundingClientRect();
     var satBox = satRow.getBoundingClientRect();
-    var lowerBox = lowerRow.getBoundingClientRect();
+    var planetBox = planetRow.getBoundingClientRect();
     var clearLeft = planetRow.querySelector(".idx").getBoundingClientRect().left;
     var moonReach = 0.655;
     var edge = 8;
@@ -116,7 +115,7 @@
     var semiMajor = ((orbitRight - focusX) + clearance) / 2;
     var eccentricity = 1 - clearance / semiMajor;
     var semiMinor = semiMajor * Math.sqrt(Math.max(0.05, 1 - eccentricity * eccentricity));
-    var orbitCy = (satBox.top + lowerBox.bottom) / 2;
+    var orbitCy = (satBox.top + planetBox.bottom) / 2;
     var orbitTop = orbitCy - semiMinor;
     var orbitBottom = orbitCy + semiMinor;
     var orbitLeft = focusX - clearance;
